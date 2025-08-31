@@ -1,0 +1,68 @@
+<% layout('layouts/boilerplate') %>
+<body>
+    <div class="row offset-2">
+        <div class="col-8">
+            <br><br>
+            <h2>Enter New Place</h2>
+    <form class="needs-validation" novalidate method="post" action="/listings/create" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-labels">Title</label>
+            <input type="text" name="listing[title]" placeholder="enter title" class="form-control" required>
+            <div class="invalid-feedback">enter title</div>
+        </div>
+        <div class="mb-3">
+             <label for="title" class="form-labels">Description</label>
+            <textarea name="listing[description]" placeholder="enter description" class="form-control" required></textarea>
+            <div class="invalid-feedback">enter description</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="title" class="form-labels"> Image</label>
+            <input type="file" name="listing[image]" placeholder="upload img" class="form-control" required>
+        </div>
+        <div class="row">
+            <div class="mb-3 col-md-4">
+            <label for="title" class="form-labels">Price</label>
+            <input type="number" name="listing[price]" placeholder="enter price" class="form-control" required>
+            <div class="invalid-feedback">enter price</div>
+        </div>
+        <div class="mb-3 col-md-8">
+            <label for="title" class="form-labels">Location</label>
+           <input type="text" name="listing[location]" placeholder="enter location" class="form-control" required> 
+           <div class="invalid-feedback">enter location</div>
+        </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="title" class="form-labels">Country</label>
+            <input type="text" name="listing[country]" placeholder="enter country" class="form-control" required>
+            <div class="invalid-feedback">enter country</div>
+        </div>
+        <div class="mb-3">
+            <label for="category" class="form-labels">category</label>
+                <select id="category" name="listing[category]" class="form-control"  required>
+                <option value="">--Select--</option>
+                <option value="beach">beach</option>
+                <option value="room">room</option>
+                <option value="trending">trending</option>
+                <option value="iconiccities">iconic cities</option>
+                <option value="amazingpools">amazing pools</option>
+                <option value="surfing">surfing</option>
+                <option value="trecking">trecking</option>
+                <option value="camping">camping</option>
+                <option value="near">near</option>
+                <option value="bangalore">bangalore</option>
+                <option value="himalaya">himalaya</option>
+                </select>
+                <div class="invalid-feedback">enter category</div>
+        </div>
+       
+           <br>
+          <button  class="btn btn-dark">submit</button>  
+       
+        
+    </form>
+    </div>
+    </div>
+
+</body>

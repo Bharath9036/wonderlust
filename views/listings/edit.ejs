@@ -1,0 +1,58 @@
+<% layout('layouts/boilerplate') %>
+<body>
+    <form method="POST" 
+     class="needs-validation"  action="/listings/<%= data._id %>?_method=PUT" novalidate enctype="multipart/form-data">
+        <div class="mg-3">
+            <label class="form-labels">Title</label>
+            <input type="text" name="listing[title]" value="<%= data.title %>" class="form-control" required>
+        </div>
+
+        <div class="mg-3">
+            <label class="form-labels">Description</label>
+            <textarea name="listing[description]" class="form-control" required><%= data.description %></textarea>
+        </div>
+
+        <div class="mg-3">
+            <label class="form-labels">Image</label>
+            <input type="file" name="listing[image]" value="<%= data.image%>" class="form-control" >
+        </div>
+
+        <div class="row">
+            <div class="mg-3 col-md-4">
+                <label class="form-labels">Price</label>
+                <input type="number" name="listing[price]" value="<%= data.price %>" class="form-control" required>
+            </div>
+            <div class="mg-3 col-md-8">
+                <label class="form-labels">Location</label>
+                <input type="text" name="listing[location]" value="<%= data.location %>" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="mg-3">
+            <label class="form-labels">Country</label>
+            <input type="text" name="listing[country]" value="<%= data.country %>" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="category" class="form-labels">category</label>
+                <select id="category" name="listing[category]" class="form-control" required>
+                <option value="<%= data.category %>">...select..</option>
+                <option value="beach">beach</option>
+                <option value="room">room</option>
+                <option value="trending">trending</option>
+                <option value="iconiccities">iconic cities</option>
+                <option value="amazingpools">amazing pools</option>
+                <option value="surfing">surfing</option>
+                <option value="trecking">trecking</option>
+                <option value="camping">camping</option>
+                <option value="near">near</option>
+                <option value="bangalore">bangalore</option>
+                <option value="himalaya">himalaya</option>
+                </select>
+                <div class="invalid-feedback">enter category</div>
+        </div>
+
+        <br>
+        <button class="btn btn-dark">Submit</button>
+    </form>
+     
+</body>

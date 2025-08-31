@@ -1,0 +1,156 @@
+<% layout('layouts/boilerplate') %>
+    <style>
+        #filter{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter{
+            text-align: center;
+            margin-top: 1rem;
+            margin-right: 2rem;
+            opacity: 0.7;
+            
+        }
+        .afilter{
+            text-decoration: none;
+            opacity: 0.7;
+            color: black;
+        }
+        .filter:hover{
+            opacity: 1;
+            text-decoration: underline;
+        }
+        .taxafter{
+            display: none;
+        }
+        .taxbefore{
+            display: inline;
+        }
+        .tax-toggler{
+            border: 1px solid black;
+            border-radius: 1rem;
+            height: 3.5rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            margin-left: 4rem;
+        }
+    </style>
+    <body>
+        <div id="filter">
+            <a href="/icons/trending" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-fire"></i></div> 
+                <p>trending</p>
+            </div>
+            </a>
+            <a href="/icons/room" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-bed"></i></div> 
+                <p>rooms</p>
+            </div>
+            </a>
+            <a href="/icons/iconiccities" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-building-columns"></i></div> 
+                <p>iconic cities</p>
+            </div>
+            </a>
+            <a href="/icons/amazingpools" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-person-swimming"></i></div> 
+                <p>amzing pools</p>
+            </div>
+            </a>
+            <a href="/icons/surfing" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-person-skating"></i></div> 
+                <p>surfing</p>
+            </div>
+            </a>
+            <a href="/icons/beach" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-umbrella-beach"></i></div> 
+                <p>beach</p>
+            </div>
+            </a>
+            <a href="/icons/trecking" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-mountain"></i></div> 
+                <p>trecking</p>
+            </div>
+            </a>
+            <a href="/icons/camping" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-campground"></i></div> 
+                <p>camping</p>
+            </div>
+            </a>
+            <a href="/icons/near" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-location-dot"></i></div> 
+                <p>near</p>
+            </div>
+            </a>
+            <a href="/icons/bangalore" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-building"></i></div> 
+                <p>bangalore</p>
+            </div>
+            </a>
+            <a href="/icons/himalaya" class="afilter">
+            <div class="filter">
+                <div><i class="fa-solid fa-snowflake"></i></div> 
+                <p>himalaya</p>
+            </div>
+            </a>
+            <div class="tax-toggler">
+                <div class="form-check-reverse form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                <label class="form-check-label" for="switchCheckDefault">after tax</label>
+            </div>
+            </div>
+        </div>
+        <!-- <h1>welcome</h1> -->
+<div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 ">
+    <%for(data of data){%>
+        <a class="car" href="/listings/<%=data._id%> ">
+            <div class="card col listing_card" >
+                <img src="<%=data.image.url%>" class="card-img-top" alt="image">
+                <div class="card-img-overlay"></div>
+                <div class="card-body">
+                    <h5 class="card-title " ><%=data.title%></h5>
+                    <h5 class="card-title taxbefore">&#8377; <%=data.price%></h5>
+                    <h5 class="card-title taxafter">&#8377; <%=data.price+(18/100)*data.price%>(18% tax)</h5>
+                </div>
+            </div>
+            </a>
+            <%}%>
+</div>
+        
+    </body>
+    <script>
+        let tax=document.getElementById("switchCheckDefault");
+        tax.addEventListener("click",()=>{
+            let taxa=document.getElementsByClassName("taxafter");
+            let taxb=document.getElementsByClassName("taxbefore");
+            for(tax of taxa){
+                if(tax.style.display!="inline"){
+                    tax.style.display="inline"
+                }
+                else{
+                    tax.style.display="none"
+                }
+            }
+            for(info of taxb){
+                if(info.style.display!="none"){
+                    info.style.display="none"
+                }
+                else{
+                    info.style.display="inline"
+                }
+            }
+            
+        })
+    </script>

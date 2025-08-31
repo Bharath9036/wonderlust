@@ -1,0 +1,79 @@
+body{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.container{
+    flex: 1;
+}
+.navbar{
+    height: 5rem;
+}
+.fa-compass{
+    color: brown;
+    font-size: 3rem;
+}
+.nav-link{
+  color: #222222 !important;   /* to override the bootstrap conditions */
+}
+/* footer */
+footer a{
+    text-decoration: none;
+    color: #222222;
+
+}
+footer a:hover{
+    text-decoration: underline;
+  
+}
+.info-social{
+    width: 100%;
+    font-size: 1.5rem;
+}
+.f-links{
+    width: 100%;
+}
+.f-info{
+    text-align: center;
+    height: 8rem;
+    background-color: bisque;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+    
+}
+/* index.js */
+.listing_card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100%;
+    height: 10rem;
+    object-fit: cover !important;
+}
+.card-img-overlay{
+    opacity: 0;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+.car{
+    text-decoration: none;
+}
+/* show page */
+.simg{
+height: 30vh;
+}
+.btns{
+    display: flex;
+}
+.card1{
+    background-color: white !important;
+}
+.btn-editr{
+    background-color: brown !important;
+}
